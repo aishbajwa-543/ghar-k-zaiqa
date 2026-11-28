@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ghar K Zaiqa | Homemade Bakery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f4;
+    color: #3b2520;
+}
+
+/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #8b3e2f;
+}
+
+.logo span {
+    color: #d88972;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #3b2520;
+    font-weight: 600;
+}
+
+nav ul li a:hover {
+    color: #b85c48;
+}
+
+/* HERO */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    background:
+        linear-gradient(90deg, rgba(255,248,244,0.95), rgba(255,248,244,0.55)),
+        url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    color: #7d3529;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+    color: #d88972;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: #9d4938;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #763428;
+}
+
+.btn-light {
+    background: white;
+    color: #8b3e2f;
+    border: 2px solid #9d4938;
+}
+
+/* SECTION */
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    color: #7d3529;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #777;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(120,70,50,0.12);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(120,70,50,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 22px;
+    color: #78372c;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c25e43;
+    margin-bottom: 15px;
+}
+
+.order-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #8f4031;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: #6d2f25;
+}
+
+/* FILTER BUTTONS */
+.filters {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    border: 1px solid #b85c48;
+    background: white;
+    color: #8b3e2f;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #8f4031;
+    color: white;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    color: #7d3529;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.feature {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    color: #8b3e2f;
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+.contact {
+    background: #7d3529;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    margin: 10px 0;
+}
+
+.whatsapp {
+    display: inline-block;
+    margin-top: 20px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: #351b17;
+    color: #ddd;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 40px 6%;
+    }
+
+    .hero-text h1 {
+        font-size: 35px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .section-title h2,
+    .about-text h2,
+    .contact h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">
+        Ghar <span>K</span> Zaiqa
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>
+            Homemade Taste,
+            <span>Made With Love</span>
+        </h1>
+
+        <p>
+            Welcome to <b>Ghar K Zaiqa</b> – your destination
+            for delicious homemade cakes, brownies and cupcakes.
+            Freshly baked with love and quality ingredients.
+        </p>
+
+        <a href="#menu" class="btn btn-primary">
+            Explore Our Menu
+        </a>
+
+        <a href="#contact" class="btn btn-light">
+            Order Now
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MENU -->
+<section id="menu">
+
+    <div class="section-title">
+        <h2>Our Delicious Menu</h2>
+        <p>Freshly baked treats for every special moment ❤️</p>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">
+            All
+        </button>
+
+        <button class="filter-btn" onclick="filterProducts('cake')">
+            Cakes
+        </button>
+
+        <button class="filter-btn" onclick="filterProducts('brownie')">
+            Brownies
+        </button>
+
+        <button class="filter-btn" onclick="filterProducts('cupcake')">
+            Cupcakes
+        </button>
+    </div>
+
+
+    <div class="products">
+
+        <!-- CAKE -->
+        <div class="card product cake">
+
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                 alt="Chocolate Cake">
+
+            <div class="card-content">
+
+                <h3>Chocolate Cake</h3>
+
+                <p>
+                    Soft, moist and delicious homemade chocolate cake.
+                </p>
+
+                <div class="price">
+                    Rs. 1,000
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Chocolate Cake - Rs. 1000')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- CAKE -->
+        <div class="card product cake">
+
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80"
+                 alt="Vanilla Cake">
+
+            <div class="card-content">
+
+                <h3>Vanilla Cake</h3>
+
+                <p>
+                    Soft vanilla sponge with creamy delicious frosting.
+                </p>
+
+                <div class="price">
+                    Rs. 1,000
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Vanilla Cake - Rs. 1000')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- BROWNIE -->
+        <div class="card product brownie">
+
+            <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=900&q=80"
+                 alt="Chocolate Brownie">
+
+            <div class="card-content">
+
+                <h3>Chocolate Brownie</h3>
+
+                <p>
+                    Rich, fudgy and chocolatey homemade brownie.
+                </p>
+
+                <div class="price">
+                    Rs. 300 each
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Chocolate Brownie - Rs. 300 each')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- BROWNIE -->
+        <div class="card product brownie">
+
+            <img src="https://images.unsplash.com/photo-1607920592519-9c7f6b8f1f8b?auto=format&fit=crop&w=900&q=80"
+                 alt="Brownie">
+
+            <div class="card-content">
+
+                <h3>Fudge Brownie</h3>
+
+                <p>
+                    Extra fudgy brownie perfect for chocolate lovers.
+                </p>
+
+                <div class="price">
+                    Rs. 300 each
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Fudge Brownie - Rs. 300 each')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- CUPCAKE -->
+        <div class="card product cupcake">
+
+            <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=900&q=80"
+                 alt="Cupcakes">
+
+            <div class="card-content">
+
+                <h3>Chocolate Cupcake</h3>
+
+                <p>
+                    Delicious soft cupcake topped with creamy frosting.
+                </p>
+
+                <div class="price">
+                    Rs. 250 each
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Chocolate Cupcake - Rs. 250 each')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- CUPCAKE -->
+        <div class="card product cupcake">
+
+            <img src="https://images.unsplash.com/photo-1614707267537-2b8e5c2b6f7e?auto=format&fit=crop&w=900&q=80"
+                 alt="Vanilla Cupcake">
+
+            <div class="card-content">
+
+                <h3>Vanilla Cupcake</h3>
+
+                <p>
+                    Light vanilla cupcake with sweet creamy topping.
+                </p>
+
+                <div class="price">
+                    Rs. 250 each
+                </div>
+
+                <button class="order-btn"
+                    onclick="orderProduct('Vanilla Cupcake - Rs. 250 each')">
+                    Order Now
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="about">
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1000&q=80"
+                 alt="Homemade Baking">
+        </div>
+
+        <div class="about-text">
+
+            <h2>About Ghar K Zaiqa</h2>
+
+            <p>
+                At <b>Ghar K Zaiqa</b>, we believe that homemade food
+                has a special taste and warmth.
+            </p>
+
+            <p>
+                Our cakes, brownies and cupcakes are freshly prepared
+                with care using quality ingredients.
+            </p>
+
+            <p>
+                Whether it is a birthday, celebration or simply
+                a sweet craving, we are here to make your day special.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section>
+
+    <div class="section-title">
+        <h2>Why Choose Us?</h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🍰</div>
+            <h3>Freshly Baked</h3>
+            <p>Every order is freshly prepared for you.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">❤️</div>
+            <h3>Made With Love</h3>
+            <p>Homemade taste with care and attention.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⭐</div>
+            <h3>Quality Ingredients</h3>
+            <p>We focus on delicious taste and quality.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Order Your Favourite Treat</h2>
+
+    <p>
+        Ready to enjoy something delicious?
+    </p>
+
+    <p>
+        Contact Ghar K Zaiqa today and place your order.
+    </p>
+
+    <a class="whatsapp"
+       href="https://wa.me/923000000000?text=Hello%20Ghar%20K%20Zaiqa%2C%20I%20want%20to%20place%20an%20order."
+       target="_blank">
+
+        💬 Order on WhatsApp
+
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Ghar K Zaiqa | Homemade Bakery
+    </p>
+
+    <p>
+        Made with ❤️ for dessert lovers
+    </p>
+
+</footer>
+
+
+<script>
+
+/* PRODUCT FILTER */
+
+function filterProducts(category) {
+
+    const products = document.querySelectorAll(".product");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    event.target.classList.add("active");
+
+    products.forEach(product => {
+
+        if (category === "all" ||
+            product.classList.contains(category)) {
+
+            product.style.display = "block";
+
+        } else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+}
+
+
+/* WHATSAPP ORDER */
+
+function orderProduct(product) {
+
+    const phone = "923000000000";
+
+    const message =
+        "Hello Ghar K Zaiqa! I would like to order: " +
+        product;
+
+    const url =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
